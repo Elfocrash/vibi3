@@ -1,0 +1,47 @@
+@SecurityDemo.App_HostAddress = http://localhost:5137
+
+### List users (parameterized baseline, safe)
+GET {{SecurityDemo.App_HostAddress}}/api/users
+Accept: application/json
+
+###
+### List products
+GET {{SecurityDemo.App_HostAddress}}/api/products
+Accept: application/json
+
+###
+### SQL injection in search (example payload, workshop only)
+GET {{SecurityDemo.App_HostAddress}}/api/users/search?q=' OR '1'='1
+Accept: application/json
+
+###
+### SQL injection in filter predicate (example)
+GET {{SecurityDemo.App_HostAddress}}/api/users/filter?where=1=1
+Accept: application/json
+
+###
+### IDOR: read any user including SecretNote
+GET {{SecurityDemo.App_HostAddress}}/api/users/1
+Accept: application/json
+
+###
+### Spoofed identity via header
+GET {{SecurityDemo.App_HostAddress}}/api/me
+X-User-Id: 3
+Accept: application/json
+
+###
+### Register (SQLi-prone body, workshop only)
+POST {{SecurityDemo.App_HostAddress}}/api/users/register
+Content-Type: application/json
+
+{
+  "username": "tester",
+  "email": "tester@example.com"
+}
+
+###
+### Open redirect (workshop only)
+GET {{SecurityDemo.App_HostAddress}}/api/login/continue?returnUrl=https://example.com
+
+###

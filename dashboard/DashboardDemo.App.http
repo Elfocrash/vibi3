@@ -1,0 +1,13 @@
+@host = http://localhost:5080
+
+### Healthy endpoint
+GET {{host}}/api/orders
+
+### Slow endpoint (between 150 and 800 ms)
+GET {{host}}/api/orders/slow
+
+### Flaky endpoint (about 25% errors)
+GET {{host}}/api/orders/flaky
+
+### Place an order (domain metric)
+POST {{host}}/api/orders

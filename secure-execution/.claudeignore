@@ -1,0 +1,11 @@
+# Stub. Add patterns so secret files never enter Claude's context.
+# Same syntax as .gitignore.
+#
+# Examples to consider (uncomment, fix, or replace):
+#
+# .env
+# .env.*
+# !.env.example
+# secrets/
+# *.pem
+# *.key

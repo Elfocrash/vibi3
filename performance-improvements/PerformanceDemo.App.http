@@ -1,0 +1,13 @@
+@host = http://localhost:5090
+
+### List all orders (N+1 inside)
+GET {{host}}/api/orders
+
+### Customers by country (in-memory filter)
+GET {{host}}/api/customers/by-country?country=GB
+
+### Order total (sync over async)
+GET {{host}}/api/orders/1/total
+
+### SKUs as CSV (string concat in a loop)
+GET {{host}}/api/skus/csv

@@ -1,0 +1,7 @@
+{
+  "//": "Stub. Add permissions.deny entries so Claude refuses Read on secret paths. See README.md.",
+  "permissions": {
+    "deny": [
+    ]
+  }
+}
